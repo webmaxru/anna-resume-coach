@@ -1,0 +1,41 @@
+{
+  "schema": 4,
+  "tags": [
+    "resume",
+    "cv",
+    "career",
+    "interview",
+    "jobs"
+  ],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Resume & Interview Coach",
+        "default": true,
+        "default_size": {
+          "w": 560,
+          "h": 760
+        },
+        "min_size": {
+          "w": 340,
+          "h": 480
+        }
+      }
+    ],
+    "csp_overrides": {},
+    "state_merge": "last_writer_wins"
+  },
+  "dev": {
+    "fixtures": [
+      "fixtures/*.jsonl"
+    ],
+    "seed_storage": {},
+    "user_id": 1
+  }
+}

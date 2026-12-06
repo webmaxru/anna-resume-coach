@@ -1,0 +1,13 @@
+RESUME & INTERVIEW COACH: Anna listing (draft, nothing submitted)
+
+Name: Resume & Interview Coach
+Slug: resume-coach (cannot change after creation)
+Category: productivity
+Tagline (max 160): Tailor your CV to a job ad, then practice the interview.
+Tags: resume, cv, career, interview, jobs
+
+Long description:
+Paste your CV and a job ad. Resume & Interview Coach shows how well you match, lists the gaps, and writes a tailored CV and cover letter without inventing experience. Then run a mock interview: it asks six questions one at a time, scores each of your answers and shows how to improve. Your CV stays in this app's own storage. Works in English and Norwegian.
+
+Changelog v0.1.0:
+First release. English and Norwegian.

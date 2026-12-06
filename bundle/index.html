@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resume & Interview Coach</title>
+<link rel="stylesheet" href="./style.css" />
+<script src="./app.js" type="module"></script>
+</head>
+<body>
+<header><h1 data-i18n="title">Resume & Interview Coach</h1><select id="lang" aria-label="Language"><option value="en">EN</option><option value="nb">NO</option></select></header>
+<main>
+<nav id="tabs"><button data-tab="tailor" class="active" data-i18n="tabTailor">Tailor</button><button data-tab="inter" data-i18n="tabInter">Interview</button></nav>
+<section id="tailor">
+  <h2 data-i18n="cvH">Your CV</h2>
+  <label class="drop"><input id="cvfile" type="file" accept=".txt,.md,text/plain" hidden /><span data-i18n="cvFile">Load a .txt file (or paste below)</span></label>
+  <textarea id="cv" rows="7" data-i18n-ph="cvPh" placeholder="Paste your CV text"></textarea>
+  <h2 data-i18n="jobH">The job ad</h2>
+  <textarea id="job" rows="7" data-i18n-ph="jobPh" placeholder="Paste the job ad"></textarea>
+  <div class="row"><label><span data-i18n="tone">Tone</span><select id="tone"><option value="professional" data-i18n="tPro">Professional</option><option value="warm" data-i18n="tWarm">Warm</option><option value="concise" data-i18n="tShort">Short and direct</option></select></label></div>
+  <button id="go" class="primary" data-i18n="tailorBtn">Tailor my application</button>
+  <div id="out" hidden></div>
+</section>
+<section id="inter" hidden>
+  <p class="muted" data-i18n="interHelp">Uses the CV and job ad from the Tailor tab.</p>
+  <button id="start" class="primary" data-i18n="startBtn">Start mock interview</button>
+  <div id="qbox" hidden>
+    <h2 id="qnum"></h2><div class="card"><b id="qtext"></b><br><small id="qtip"></small></div>
+    <textarea id="ans" rows="5" data-i18n-ph="ansPh" placeholder="Type your answer"></textarea>
+    <div class="row"><button id="mic" data-i18n="mic" hidden>Dictate</button><button id="fb" class="primary" data-i18n="fbBtn">Get feedback</button></div>
+    <div id="fbbox"></div>
+  </div>
+  <div id="sum"></div>
+</section>
+
+<p id="status" role="status"></p>
+</main>
+<footer data-i18n="disclaimer"></footer>
+</body>
+</html>

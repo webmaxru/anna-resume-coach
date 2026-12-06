@@ -1,0 +1,57 @@
+name: Apply patch from issue
+
+# An issue whose body holds a ````patch block (git format-patch output) becomes a
+# pull request when the repo owner adds the label "apply-patch".
+# Nothing is merged automatically: you review and merge the PR yourself.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  apply:
+    # Only act when the repo owner applies the label themselves.
+    if: >-
+      github.event.label.name == 'apply-patch' &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract patch
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/extract_patch.py "$RUNNER_TEMP/change.patch"
+      - name: Apply patch on a new branch
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "patch/issue-${ISSUE_NUMBER}"
+          git am --3way "$RUNNER_TEMP/change.patch"
+          git push origin "patch/issue-${ISSUE_NUMBER}"
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          gh pr create --base "${{ github.event.repository.default_branch }}" \
+            --head "patch/issue-${ISSUE_NUMBER}" \
+            --title "$ISSUE_TITLE" \
+            --body "Applied from issue #${ISSUE_NUMBER}. Closes #${ISSUE_NUMBER}. Review before merging."
+      - name: Report failure on the issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Patch could not be applied. See the workflow run log at ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
