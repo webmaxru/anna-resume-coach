@@ -3,38 +3,138 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Resume & Interview Coach</title>
+<title>Resume &amp; Interview Coach</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./style.css" />
 <script src="./app.js" type="module"></script>
 </head>
 <body>
-<header><h1 data-i18n="title">Resume & Interview Coach</h1><select id="lang" aria-label="Language"><option value="en">EN</option><option value="nb">NO</option></select></header>
-<main>
-<nav id="tabs"><button data-tab="tailor" class="active" data-i18n="tabTailor">Tailor</button><button data-tab="inter" data-i18n="tabInter">Interview</button></nav>
-<section id="tailor">
-  <h2 data-i18n="cvH">Your CV</h2>
-  <label class="drop"><input id="cvfile" type="file" accept=".txt,.md,text/plain" hidden /><span data-i18n="cvFile">Load a .txt file (or paste below)</span></label>
-  <textarea id="cv" rows="7" data-i18n-ph="cvPh" placeholder="Paste your CV text"></textarea>
-  <h2 data-i18n="jobH">The job ad</h2>
-  <textarea id="job" rows="7" data-i18n-ph="jobPh" placeholder="Paste the job ad"></textarea>
-  <div class="row"><label><span data-i18n="tone">Tone</span><select id="tone"><option value="professional" data-i18n="tPro">Professional</option><option value="warm" data-i18n="tWarm">Warm</option><option value="concise" data-i18n="tShort">Short and direct</option></select></label></div>
-  <button id="go" class="primary" data-i18n="tailorBtn">Tailor my application</button>
-  <div id="out" hidden></div>
-</section>
-<section id="inter" hidden>
-  <p class="muted" data-i18n="interHelp">Uses the CV and job ad from the Tailor tab.</p>
-  <button id="start" class="primary" data-i18n="startBtn">Start mock interview</button>
-  <div id="qbox" hidden>
-    <h2 id="qnum"></h2><div class="card"><b id="qtext"></b><br><small id="qtip"></small></div>
-    <textarea id="ans" rows="5" data-i18n-ph="ansPh" placeholder="Type your answer"></textarea>
-    <div class="row"><button id="mic" data-i18n="mic" hidden>Dictate</button><button id="fb" class="primary" data-i18n="fbBtn">Get feedback</button></div>
-    <div id="fbbox"></div>
-  </div>
-  <div id="sum"></div>
-</section>
+<main id="app">
+  <header>
+    <h1 data-i18n="app">Resume &amp; Interview Coach</h1>
+    <select id="lang" aria-label="Language"><option value="en">EN</option><option value="nb">NO</option></select>
+  </header>
 
-<p id="status" role="status"></p>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="match" class="active" data-i18n="tabMatch">Match</button>
+    <button role="tab" data-tab="cv" data-i18n="tabCv">CV</button>
+    <button role="tab" data-tab="practice" data-i18n="tabPractice">Practice</button>
+  </nav>
+
+  <section id="view-match" role="tabpanel">
+    <h2 data-i18n="matchTitle">Your CV against this job</h2>
+    <p class="intro" data-i18n="matchIntro"></p>
+
+    <label class="field"><span data-i18n="cvLabel">Your CV</span><textarea id="cv" rows="6" data-i18n-ph="cvPh"></textarea></label>
+    <label class="field"><span data-i18n="jobLabel">The job ad</span><textarea id="job" rows="6" data-i18n-ph="jobPh"></textarea></label>
+    <div class="row-actions">
+      <button id="compare" class="primary" data-i18n="compare">Compare</button>
+      <button id="useCvTab" class="ghost" data-i18n="useCvTab">Use the CV from the CV tab</button>
+    </div>
+
+    <div id="matchOut"></div>
+
+    <div class="ai-card">
+      <h3 data-i18n="bulletTitle">Rewrite one bullet</h3>
+      <p data-i18n="bulletHelp"></p>
+      <textarea id="bullet" rows="2" data-i18n-ph="bulletPh"></textarea>
+      <div class="row-actions"><button id="bulletRun" class="primary" data-i18n="bulletRun">Rewrite it</button></div>
+      <p class="cost" id="bulletCost"></p>
+      <pre id="bulletOut" class="ai-out" hidden></pre>
+    </div>
+
+    <div class="ai-card">
+      <h3 data-i18n="letterTitle">A cover letter paragraph</h3>
+      <p data-i18n="letterHelp"></p>
+      <div class="row-actions"><button id="letterRun" class="primary" data-i18n="letterRun">Write the paragraph</button></div>
+      <p class="cost" id="letterCost"></p>
+      <pre id="letterOut" class="ai-out" hidden></pre>
+    </div>
+
+    <div id="confirm" class="confirm" hidden></div>
+  </section>
+
+  <section id="view-cv" role="tabpanel" hidden>
+    <h2 data-i18n="cvTitle">Your CV</h2>
+    <p class="intro" data-i18n="cvIntro"></p>
+
+    <div class="grid2">
+      <label class="field"><span data-i18n="name">Name</span><input id="cv-name" type="text" autocomplete="name" /></label>
+      <label class="field"><span data-i18n="title">Title</span><input id="cv-title" type="text" /></label>
+      <label class="field"><span data-i18n="email">Email</span><input id="cv-email" type="email" autocomplete="email" /></label>
+      <label class="field"><span data-i18n="phone">Phone</span><input id="cv-phone" type="tel" autocomplete="tel" /></label>
+      <label class="field"><span data-i18n="city">City</span><input id="cv-city" type="text" /></label>
+    </div>
+
+    <label class="field"><span data-i18n="summary">Profile</span><textarea id="cv-summary" rows="3" data-i18n-ph="summaryPh"></textarea></label>
+    <label class="field"><span data-i18n="experience">Experience</span><textarea id="cv-experience" rows="8" data-i18n-ph="experiencePh"></textarea></label>
+    <label class="field"><span data-i18n="education">Education</span><textarea id="cv-education" rows="3" data-i18n-ph="educationPh"></textarea></label>
+    <label class="field"><span data-i18n="skills">Skills</span><textarea id="cv-skills" rows="2" data-i18n-ph="skillsPh"></textarea></label>
+
+    <div class="row-actions">
+      <button id="lint" class="primary" data-i18n="lint">Check my CV</button>
+      <button id="exportText" data-i18n="exportText">Copy as text</button>
+      <button id="exportMd" data-i18n="exportMd">Copy as Markdown</button>
+    </div>
+    <div id="lintOut"></div>
+    <textarea id="copyFallback" class="copy-fallback" rows="8" readonly hidden></textarea>
+  </section>
+
+  <section id="view-practice" role="tabpanel" hidden>
+    <h2 data-i18n="practiceTitle">Practice the interview</h2>
+    <p class="intro" data-i18n="practiceIntro"></p>
+
+    <div class="practice-head">
+      <label class="field"><span data-i18n="category">Kind of job</span>
+        <select id="cat">
+          <option value="general">Any job</option>
+          <option value="tech">Engineering</option>
+          <option value="product">Product and design</option>
+          <option value="customer">Customer facing</option>
+          <option value="leadership">Leadership</option>
+        </select>
+      </label>
+      <span class="qcount" id="qcount"></span>
+    </div>
+
+    <div class="question-card">
+      <p id="question"></p>
+      <div class="row-actions">
+        <button id="startTimer" data-i18n="timer">Start the clock</button>
+        <button id="stopTimer" class="ghost" data-i18n="stopTimer">Stop</button>
+        <span class="timer" id="timer"></span>
+      </div>
+    </div>
+
+    <label class="field"><span data-i18n="situation">Situation</span><textarea id="star-situation" rows="2"></textarea></label>
+    <label class="field"><span data-i18n="task">Task</span><textarea id="star-task" rows="2"></textarea></label>
+    <label class="field"><span data-i18n="action">What you did</span><textarea id="star-action" rows="3"></textarea></label>
+    <label class="field"><span data-i18n="result">Result</span><textarea id="star-result" rows="2"></textarea></label>
+
+    <div class="row-actions">
+      <button id="saveAnswer" class="primary" data-i18n="saveAnswer">Save this answer</button>
+      <button id="nextQuestion" class="ghost" data-i18n="nextQuestion">Another question</button>
+    </div>
+
+    <div class="ai-card">
+      <h3 data-i18n="scoreTitle">Score this answer</h3>
+      <p data-i18n="scoreHelp"></p>
+      <div class="row-actions"><button id="scoreRun" class="primary" data-i18n="scoreRun">Score it</button></div>
+      <p class="cost" id="scoreCost"></p>
+      <pre id="scoreOut" class="ai-out" hidden></pre>
+    </div>
+
+    <h3 data-i18n="savedTitle">Your answers</h3>
+    <div id="answerList"></div>
+  </section>
+
+  <div id="busy" class="busy" hidden>
+    <span data-i18n="working">Working</span>
+    <button id="stopBtn" class="ghost small" data-i18n="stopWaiting">Stop waiting</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer data-i18n="disclaimer"></footer>
 </main>
-<footer data-i18n="disclaimer"></footer>
 </body>
 </html>
